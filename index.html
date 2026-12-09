@@ -1,71 +1,129 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>english9 – Englisch Klasse 9</title>
+<title>English 9 – Games &amp; Learning Paths</title>
 <style>
-:root{--deep:#03203a;--teal:#0e8a96;--aqua:#45d3cb;--coral:#ff7058;--sand:#ffd9a8;--paper:#f4fbfb;--ink:#0b2233}
+:root{--deep:#03203a;--teal:#0e8a96;--aqua:#45d3cb;--coral:#ff7058;--sand:#ffd9a8;--sun:#ffd166;--paper:#f4fbfb;--ink:#0b2233;--muted:#4b6574}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0c6a8f,#03203a 70%);color:#fff;font:19px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:32px 16px}
-h1{font-size:34px;margin:0 0 6px}
-p.sub{margin:0 0 24px;color:#cfe6ee}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-h2.sec{font-size:24px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #ffffff44}
-h2.sec:first-of-type{margin-top:6px}
-a.game{display:block;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.3);min-height:44px}
+body{margin:0;min-height:100vh;color:#fff;font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:linear-gradient(180deg,#0c6a8f 0,#07466b 420px,#03203a 100%) fixed #03203a}
+.wrap{max-width:940px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,32,58,.78) 0,rgba(3,32,58,.45) 42%,rgba(3,32,58,0) 70%)}
+.hero svg.scene{display:block;width:100%;height:clamp(240px,34vw,330px)}
+.hero .txt{position:absolute;z-index:2;left:max(20px,calc((100% - 940px)/2 + 16px));top:clamp(22px,4vw,44px);right:38%}
+.eyebrow{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--sun)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.02;margin:8px 0 8px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,30,50,.35)}
+.lead{margin:0;color:#e3f4f6;max-width:30ch;text-shadow:0 1px 8px rgba(0,30,50,.4)}
+/* units */
+.unit{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.unit .n{background:var(--coral);color:#fff;font-weight:900;border-radius:12px;padding:4px 12px;font-size:15px;letter-spacing:.04em}
+.unit h2{font-size:24px;margin:0;font-weight:800}
+.unit .line{flex:1;height:2px;background:linear-gradient(90deg,#ffffff55,transparent)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+a.game{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:20px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.32);transition:transform .18s,box-shadow .18s;min-height:44px}
+a.game:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
 a.game:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 a.game svg{display:block;width:100%;height:auto}
-a.game div{padding:14px 16px}
-a.game b{display:block;font-size:21px}
-a.game span{color:#4b6574;font-size:17px}
+.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px;background:#dff3f3;color:#0b5f66}
+.chip.kind{background:var(--ink);color:var(--sun)}
+a.game b{display:block;font-size:22px;line-height:1.15}
+.desc{color:var(--muted);font-size:16px}
+.go{margin-top:auto;align-self:flex-start;background:var(--teal);color:#fff;font-weight:800;border-radius:12px;padding:9px 16px;font-size:16px}
+a.game:hover .go{background:var(--coral)}
+footer{margin-top:44px;text-align:center;color:#9fc3cf;font-size:14px}
+@media (max-width:640px){.hero .txt{right:16px}}
+@media (prefers-reduced-motion:no-preference){
+  .wave1{animation:wave 9s ease-in-out infinite alternate} .wave2{animation:wave 12s ease-in-out infinite alternate-reverse}
+  @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+  .fishA{animation:fishA 18s linear infinite} .fishB{animation:fishB 24s linear infinite;animation-delay:-9s}
+  @keyframes fishA{from{transform:translateX(1100px)}to{transform:translateX(-120px)}}
+  @keyframes fishB{from{transform:translateX(-120px)}to{transform:translateX(1100px)}}
+  .bub{animation:bub 6s ease-in infinite} @keyframes bub{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-120px);opacity:0}}
+  .sway{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%} @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+  .rays{animation:spin 50s linear infinite;transform-box:fill-box;transform-origin:center} @keyframes spin{to{transform:rotate(360deg)}}
+  .turtle{animation:turtle 30s linear infinite;animation-delay:-12s} @keyframes turtle{from{transform:translate(-160px,0)}50%{transform:translate(560px,-18px)}to{transform:translate(1160px,0)}}
+  a.game:hover .swim{animation:swim 1.2s ease-in-out infinite alternate} @keyframes swim{to{transform:translateX(-30px)}}
+  a.game:hover .zap{animation:zap .25s steps(2) infinite} @keyframes zap{50%{opacity:.35}}
+  a.game:hover .ticks circle{animation:tick .6s ease-in-out infinite alternate} @keyframes tick{to{fill:#45d3cb}}
+}
 </style>
 </head>
 <body>
+<header class="hero">
+<svg class="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ea"/><stop offset="1" stop-color="#c9f0f2"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3bf"/><stop offset="1" stop-color="#07466b"/></linearGradient>
+ </defs>
+ <rect width="1000" height="300" fill="url(#sky)"/>
+ <g transform="translate(860 60)"><g class="rays" stroke="#ffd166" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(0)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(30)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(60)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(90)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(120)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(150)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(180)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(210)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(240)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(270)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(300)"/><line x1="0" y1="-40" x2="0" y2="-54" transform="rotate(330)"/></g><circle r="30" fill="#ffd166"/></g>
+ <g class="far"><path d="M560 130 Q620 96 690 112 Q740 80 800 104 L840 130Z" fill="#d6a46a"/><path d="M640 112 l6 -30 M640 86 q-14 -2 -18 6 M640 86 q14 -4 20 4 M646 84 q-2 -12 8 -14" stroke="#2f6b4f" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <rect y="128" width="1000" height="172" fill="url(#sea)"/>
+ <g class="wave1"><path d="M0 132 Q40 122 80 132 T160 132 T240 132 T320 132 T400 132 T480 132 T560 132 T640 132 T720 132 T800 132 T880 132 T960 132 T1040 132 T1120 132 V150 H0Z" fill="#5fd0dc" opacity=".7"/></g>
+ <g class="wave2"><path d="M0 140 Q50 132 100 140 T200 140 T300 140 T400 140 T500 140 T600 140 T700 140 T800 140 T900 140 T1000 140 T1100 140 V156 H0Z" fill="#2bb3c6" opacity=".6"/></g>
+ <g fill="#ffffff" opacity=".22"><path d="M120 128 L60 300 H100Z"/><path d="M300 128 L260 300 H330Z"/><path d="M520 128 L500 300 H560Z"/></g>
+ <path d="M0 270 Q120 252 240 266 T480 262 T720 268 T1000 258 V300 H0Z" fill="#d8b98a"/>
+ <g transform="translate(560 270)"><g class="sway"><path d="M0 0 V-46 M0 -30 L-14 -46 M0 -20 L12 -38" stroke="#ff7058" stroke-width="7" stroke-linecap="round" fill="none"/></g></g>
+ <g transform="translate(700 268)"><g class="sway" style="animation-delay:-1.5s"><path d="M0 0 Q-8 -30 4 -60 M0 0 Q10 -24 18 -44" stroke="#2f9e6f" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+ <g transform="translate(940 266)"><g class="sway" style="animation-delay:-.7s"><path d="M0 0 V-34 M0 -18 L-12 -30 M0 -10 L10 -26" stroke="#ff9a7a" stroke-width="6" stroke-linecap="round" fill="none"/></g></g>
+ <ellipse cx="820" cy="272" rx="34" ry="12" fill="#a77bd6"/><ellipse cx="640" cy="276" rx="22" ry="8" fill="#ffb347"/>
+ <g class="fishA"><g transform="translate(0 200)"><path d="M0 0 C10 -12 30 -12 40 0 C30 12 10 12 0 0Z M40 0 L54 -10 L52 0 L54 10Z" fill="#ffd166"/><circle cx="10" cy="-2" r="2.4" fill="#0b2233"/><path d="M18 -9 V9" stroke="#ff7058" stroke-width="3"/></g></g>
+ <g class="fishB"><g transform="translate(0 236) scale(-.8 .8)"><path d="M0 0 C10 -12 30 -12 40 0 C30 12 10 12 0 0Z M40 0 L54 -10 L52 0 L54 10Z" fill="#ff7058"/><circle cx="10" cy="-2" r="2.4" fill="#0b2233"/><path d="M18 -9 V9 M26 -9 V9" stroke="#fff" stroke-width="2.5"/></g></g>
+ <g class="turtle"><g transform="translate(0 178)"><ellipse cx="0" cy="0" rx="26" ry="16" fill="#3f8f5e"/><path d="M-14 -6 L0 -14 L14 -6 L14 6 L0 14 L-14 6Z" fill="#2f6b4f" opacity=".7"/><ellipse cx="32" cy="-2" rx="9" ry="7" fill="#6cbf7f"/><circle cx="35" cy="-4" r="1.8" fill="#0b2233"/><path d="M-10 -14 l-12 -8 M10 -14 l12 -10 M-10 14 l-12 8 M10 14 l12 10" stroke="#6cbf7f" stroke-width="6" stroke-linecap="round"/></g></g>
+ <circle class="bub" cx="600" cy="262" r="4" fill="none" stroke="#e3f9fb" stroke-width="1.6" style="animation-delay:-0s"/><circle class="bub" cx="612" cy="250" r="3" fill="none" stroke="#e3f9fb" stroke-width="1.6" style="animation-delay:-2s"/><circle class="bub" cx="830" cy="258" r="5" fill="none" stroke="#e3f9fb" stroke-width="1.6" style="animation-delay:-1s"/><circle class="bub" cx="845" cy="262" r="3" fill="none" stroke="#e3f9fb" stroke-width="1.6" style="animation-delay:-3.5s"/><circle class="bub" cx="300" cy="264" r="4" fill="none" stroke="#e3f9fb" stroke-width="1.6" style="animation-delay:-4.5s"/>
+</svg>
+<div class="txt"><div class="eyebrow">English · Class 9 · Red Line 5</div><h1>Games &amp; Learning Paths</h1><p class="lead">Choose your mission – and keep your Student’s Book open.</p></div>
+</header>
 <div class="wrap">
-  <h1>english9 – Englisch Klasse 9</h1>
-  <p class="sub">Red Line Bayern 5 · Klasse 9 · Materialien für das iPad: Escape Games, Lernpfade und mehr</p>
-  <h2 class="sec">Escape Games</h2>
-  <div class="grid">
-    <a class="game" href="games/great-barrier-reef/index.html">
-      <svg viewBox="0 0 320 140" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa6c4"/><stop offset="1" stop-color="#05304d"/></linearGradient></defs>
-        <rect width="320" height="140" fill="url(#g)"/>
+
+
+<div class="unit"><span class="n">UNIT 1</span><h2>Life down under</h2><span class="line"></span></div>
+<div class="grid">
+ <a class="game" href="games/great-barrier-reef/index.html"><svg viewBox="0 0 320 140" aria-hidden="true">
+        <defs><linearGradient id="gReef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa6c4"/><stop offset="1" stop-color="#05304d"/></linearGradient></defs>
+        <rect width="320" height="140" fill="url(#gReef)"/>
         <path d="M0 118 C60 108 120 128 190 116 C250 106 290 122 320 114 V140 H0Z" fill="#d8b98a"/>
         <g stroke="#ff7058" stroke-width="6" stroke-linecap="round" fill="none"><path d="M40 126 V96 M40 108 L28 92 M40 100 L50 84"/></g>
         <rect x="110" y="56" width="110" height="50" rx="25" fill="#c9d8de" stroke="#4d6573" stroke-width="4"/>
         <circle cx="140" cy="81" r="9" fill="#45d3cb"/><circle cx="165" cy="81" r="9" fill="#45d3cb"/><circle cx="190" cy="81" r="9" fill="#45d3cb"/>
-        <path d="M250 40 C258 30 272 30 280 40 C272 50 258 50 250 40Z M252 40 L242 32 L244 40 L242 48Z" fill="#ffd166"/>
+        <g class="swim"><path d="M250 40 C258 30 272 30 280 40 C272 50 258 50 250 40Z M252 40 L242 32 L244 40 L242 48Z" fill="#ffd166"/></g>
       </svg>
-      <div><b>REEF LAB – Great Barrier Reef in danger</b><span>Unit 1, Text 2 · SB pp. 23–24 · 40 Minuten</span></div>
-    </a>
-    <a class="game" href="games/bright-sparks/index.html">
-      <svg viewBox="0 0 320 140" aria-hidden="true">
+  <div class="body"><div class="chips"><span class="chip kind">Escape game</span><span class="chip">Text 2 · pp. 23–24</span><span class="chip">40 min</span></div>
+  <b>REEF LAB – Great Barrier Reef in danger</b><span class="desc">The reef is in danger – and your oxygen is running low. Read, work as a team and escape from the underwater lab.</span><span class="go">Start →</span></div></a>
+</div>
+
+<div class="unit"><span class="n">UNIT 2</span><h2>The world of work</h2><span class="line"></span></div>
+<div class="grid">
+ <a class="game" href="games/bright-sparks/index.html"><svg viewBox="0 0 320 140" aria-hidden="true">
         <rect width="320" height="140" fill="#0f1b33"/>
         <path d="M0 40h70l20 20h60M0 100h50l30-30h80M250 140v-40l20-20h50" stroke="#2a4278" stroke-width="3" fill="none"/>
-        <path d="M178 14L140 74h28l-8 50 46-68h-28z" fill="#ffc933"/>
+        <path class="zap" d="M178 14L140 74h28l-8 50 46-68h-28z" fill="#ffc933"/>
         <g fill="#3ddbd0"><circle cx="60" cy="40" r="7"/><circle cx="250" cy="100" r="7"/></g>
         <g fill="#15264a" stroke="#3b5aa0" stroke-width="3"><rect x="226" y="24" width="58" height="34" rx="6"/></g>
         <text x="255" y="47" font-size="16" font-weight="800" text-anchor="middle" fill="#ffc933" font-family="sans-serif">45:00</text>
       </svg>
-      <div><b>SPARK! – Blackout at Bright Sparks</b><span>Unit 2, Topic 1 &amp; 2 · SB pp. 34, 40, 50 · 45 Minuten</span></div>
-    </a>
-  </div>
-  <h2 class="sec">Lernpfade</h2>
-  <div class="grid">
-    <a class="game" href="lernpfade/application/index.html">
-      <svg viewBox="0 0 320 140" aria-hidden="true">
+  <div class="body"><div class="chips"><span class="chip kind">Escape game</span><span class="chip">Topic 1 &amp; 2 · pp. 34, 40, 50</span><span class="chip">45 min</span></div>
+  <b>SPARK! – Blackout at Bright Sparks</b><span class="desc">Blackout at the company! Use job ads and applications to bring the power back.</span><span class="go">Start →</span></div></a>
+ <a class="game" href="lernpfade/application/index.html"><svg viewBox="0 0 320 140" aria-hidden="true">
         <rect width="320" height="140" fill="#1b2a49"/>
         <rect x="40" y="22" width="150" height="96" rx="8" fill="#f4f6fa"/>
         <g stroke="#1f8a8a" stroke-width="6" stroke-linecap="round"><path d="M58 46H140M58 66H170M58 86H120"/></g>
-        <g fill="#8fd6d0"><circle cx="230" cy="40" r="14"/><circle cx="262" cy="70" r="14"/><circle cx="230" cy="100" r="14"/></g>
+        <g fill="#8fd6d0" class="ticks"><circle cx="230" cy="40" r="14"/><circle cx="262" cy="70" r="14"/><circle cx="230" cy="100" r="14"/></g>
         <path d="M222 40l6 6 10-12M254 70l6 6 10-12M222 100l6 6 10-12" stroke="#1b2a49" stroke-width="4" fill="none" stroke-linecap="round"/>
       </svg>
-      <div><b>Application Toolkit – Writing an application</b><span>Unit 2, Text 1 &amp; Topic 2 · SB pp. 38–43, 50–51 · 9 Levels</span></div>
-    </a>
-  </div>
+  <div class="body"><div class="chips"><span class="chip kind">Learning path</span><span class="chip">Text 1 &amp; Topic 2 · pp. 38–43, 50–51</span><span class="chip">9 levels</span></div>
+  <b>Application Toolkit</b><span class="desc">Step by step to your own application – level by level, with checklists for Guided Writing.</span><span class="go">Start →</span></div></a>
+</div>
+
+<footer>Red Line 5 (Bayern) · Englisch Klasse 9 · Realschule</footer>
 </div>
 </body>
 </html>
